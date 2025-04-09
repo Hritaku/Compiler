@@ -29,6 +29,8 @@
     # ('NEWLINE', '\n'),
 # ]
 from parser_var import parser_variable_declaration
+from parser_comment import parser_comment
+
 
 def parser(tokens):
     ast = []
@@ -38,6 +40,10 @@ def parser(tokens):
         if tokens[current_index][0] == 'VAR':
             node, current_index = parser_variable_declaration(tokens, current_index)
             ast.append(node)
+        elif tokens[current_index][0] in ['COMMENT','COMMENTBEGIN']:
+            node,current_index=parser_comment(tokens,current_index)
+            if(node!=None):
+                ast.append(node)
 
         else:
             raise SyntaxError(f"Unknown starting token {tokens[current_index]} at index {current_index}")
