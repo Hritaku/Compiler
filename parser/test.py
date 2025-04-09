@@ -1,23 +1,10 @@
 tokens = [
     ('VAR', 'var'),
-    ('IDENTIFIER', 'arr'),
-    # ('EQUAL', '='),
-    # ('LBRACKET', '['),
-
-        ('LBRACKET', '['),
-        # ('NUMBER', '1'), ('COMMA', ','),
-        ('NUMBER', '2'),
-        ('RBRACKET', ']'),
-
-        ('LBRACKET', '['),
-        # ('NUMBER', '3'), ('COMMA', ','),
-        ('NUMBER', '4'),
-        ('RBRACKET', ']'),
-
-    # ('RBRACKET', ']'),
+    ('IDENTIFIER', 'x'),
+    ('EQUAL', '='),
+    ('STRING', '"HELLO"'),
     ('NEWLINE', '\n')
 ]
-
 
 from parser_main import parser
 
