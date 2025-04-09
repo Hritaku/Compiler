@@ -1,3 +1,7 @@
+# Tokenizer se jo tokens aaye hain, unhe use karke ye dekhta hai ki wo code valid hai ya nahi (according to grammar), aur agar valid hai, toh ek structured tree (AST = Abstract Syntax Tree) banata hai.
+
+
+
 from tokenizer import tokenize
 
 class Parser:
