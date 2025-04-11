@@ -4,6 +4,7 @@ from parser_var import parser_variable_declaration
 from parser_comment import parser_comment
 from parser_print import parser_print
 from parser_function import parser_function
+from parser_read import parser_read
 
 def parser(tokens, current_index=0, innerCall=False):
     ast = []
@@ -22,6 +23,10 @@ def parser(tokens, current_index=0, innerCall=False):
                 ast.append(node)
         elif tokens[current_index][0] == 'FN':
             node, current_index = parser_function(tokens, current_index)
+            if node:
+                ast.append(node)
+        elif tokens[current_index][0] == 'READ':
+            node, current_index = parser_read(tokens, current_index)
             if node:
                 ast.append(node)
         elif tokens[current_index][0] == 'END':
