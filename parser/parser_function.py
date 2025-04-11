@@ -1,4 +1,4 @@
-from parser_main import parser
+import core_parser
 
 def parser_function(tokens, current_index):
     if tokens[current_index][0] != "FN":
@@ -37,7 +37,7 @@ def parser_function(tokens, current_index):
     
     current_index+=1#skipped begin and wait for the part till the bodypart is processed 
 
-    bodyPart, current_index = parser(tokens, current_index, innerCall=True)  # process function body
+    bodyPart, current_index = core_parser.parser(tokens, current_index, innerCall=True)
 
     ast_node = {
         "type": "functionDeclaration",
