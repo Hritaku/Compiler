@@ -1,8 +1,12 @@
 from minilang_lexer import tokenize_file
+import os
+
+# Get the directory where this script is located
+script_dir = os.path.dirname(os.path.abspath(__file__))
 
 # Input and output file names
-input_file = "test.mini"
-output_file = "tokens.txt"
+input_file = os.path.join(script_dir, "test.mini")
+output_file = os.path.join(script_dir, "tokens.txt")
 
 # Run the lexer
 print(f"Processing {input_file}...")

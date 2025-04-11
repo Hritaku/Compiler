@@ -60,6 +60,8 @@ class TokenType(Enum):
     LPAREN = 'LPAREN'
     RPAREN = 'RPAREN'
     COMMA = 'COMMA'
+    DOLLAR = 'DOLLAR'
+    INTERPOLATION = 'INTERPOLATION'
     
     # Literals
     NUMBER = 'NUMBER'
@@ -180,15 +182,44 @@ class Lexer:
                     self.skip_whitespace()
                     continue
                 
-                if self.current_char.isdigit():
-                    return Token(TokenType.NUMBER, self.get_number(), start_line, start_column)
-                
                 if self.current_char.isalpha() or self.current_char == '_':
                     identifier = self.get_identifier()
                     # Special case for var and print - always lowercase
                     if identifier.upper() in ['VAR', 'PRINT']:
                         return Token(TokenType.VAR if identifier.upper() == 'VAR' else TokenType.PRINT, 
                                    identifier.lower(), start_line, start_column)
+                    
+                    # Handle comments
+                    if identifier.upper() == 'COMMENT':
+                        # Skip any whitespace after COMMENT
+                        while self.current_char is not None and self.current_char.isspace() and self.current_char != '\n':
+                            self.advance()
+                        # Get the rest of the line as comment
+                        comment = ''
+                        while self.current_char is not None and self.current_char != '\n':
+                            comment += self.current_char
+                            self.advance()
+                        return Token(TokenType.COMMENT, comment.strip(), start_line, start_column)
+                    elif identifier.upper() == 'COMMENTSTART':
+                        # Skip everything until COMMENTEND
+                        comment = ''
+                        while True:
+                            # Skip to next word
+                            while self.current_char is not None and not (self.current_char.isalpha() or self.current_char == '_'):
+                                if self.current_char == '\n':
+                                    comment += self.current_char
+                                else:
+                                    comment += ' '
+                                self.advance()
+                            if self.current_char is None:
+                                self.error("Unclosed multi-line comment")
+                            # Check if it's COMMENTEND
+                            pos = self.pos
+                            word = self.get_identifier()
+                            if word.upper() == 'COMMENTEND':
+                                return Token(TokenType.COMMENT, comment.strip(), start_line, start_column)
+                            # Not COMMENTEND, add to comment and continue
+                            comment += word
                     
                     # For all other keywords, must be uppercase
                     upper_identifier = identifier.upper()
@@ -198,10 +229,8 @@ class Lexer:
                         'LOOP': TokenType.LOOP,
                         'BEGIN': TokenType.BEGIN,
                         'END': TokenType.END,
-                        'COMMENT': TokenType.COMMENT,
-                        'COMMENTSTART': TokenType.COMMENTSTART,
-                        'COMMENTEND': TokenType.COMMENTEND,
                         'READ': TokenType.READ,
+                        'PRINT': TokenType.PRINT,
                         'PRINTLN': TokenType.PRINTLN,
                         'NEXT': TokenType.NEXT,
                         'MOVEOUT': TokenType.MOVEOUT,
@@ -214,45 +243,19 @@ class Lexer:
                         'NOT': TokenType.NOT,
                         'XOR': TokenType.XOR
                     }
+                    
                     if upper_identifier in keyword_map:
-                        if upper_identifier == 'COMMENT':
-                            # Single line comment
-                            while self.current_char is not None and self.current_char != '\n':
-                                self.advance()
-                            continue
-                        elif upper_identifier == 'COMMENTSTART':
-                            # Skip everything until COMMENTEND is found
-                            while self.current_char is not None:
-                                if self.current_char.isalpha() or self.current_char == '_':
-                                    end_identifier = self.get_identifier().upper()
-                                    if end_identifier == 'COMMENTEND':
-                                        break
-                                self.advance()
-                            continue
-                        # Return the uppercase keyword
-                        return Token(keyword_map[upper_identifier], upper_identifier, start_line, start_column)
+                        return Token(keyword_map[upper_identifier], identifier, start_line, start_column)
+                    
                     return Token(TokenType.IDENTIFIER, identifier, start_line, start_column)
+                
+                if self.current_char.isdigit():
+                    return Token(TokenType.NUMBER, self.get_number(), start_line, start_column)
                 
                 if self.current_char == '"':
                     return Token(TokenType.STRING, self.get_string(), start_line, start_column)
                 
-                # Handle string interpolation
-                if self.current_char == '$':
-                    self.advance()
-                    if self.current_char == '[':
-                        self.advance()
-                        # Get the variable name
-                        if not (self.current_char.isalpha() or self.current_char == '_'):
-                            self.error("Expected identifier after $[")
-                        identifier = self.get_identifier()
-                        if self.current_char != ']':
-                            self.error("Expected ] after identifier in string interpolation")
-                        self.advance()  # Skip ]
-                        return Token(TokenType.IDENTIFIER, identifier, start_line, start_column)
-                    else:
-                        self.error("Expected [ after $ in string interpolation")
-                
-                # Handle operators
+                # Handle operators and special characters
                 if self.current_char == '+':
                     self.advance()
                     if self.current_char == '+':
@@ -292,11 +295,21 @@ class Lexer:
                         return Token(TokenType.EQUAL_EQUAL, '==', start_line, start_column)
                     return Token(TokenType.EQUAL, '=', start_line, start_column)
                 
+                elif self.current_char == '!':
+                    self.advance()
+                    if self.current_char == '=':
+                        self.advance()
+                        return Token(TokenType.NOT_EQUAL, '!=', start_line, start_column)
+                    return Token(TokenType.BITWISE_NOT, '!', start_line, start_column)
+                
                 elif self.current_char == '>':
                     self.advance()
                     if self.current_char == '=':
                         self.advance()
                         return Token(TokenType.GREATER_EQUAL, '>=', start_line, start_column)
+                    elif self.current_char == '>':
+                        self.advance()
+                        return Token(TokenType.RIGHT_SHIFT, '>>', start_line, start_column)
                     return Token(TokenType.GREATER, '>', start_line, start_column)
                 
                 elif self.current_char == '<':
@@ -304,36 +317,22 @@ class Lexer:
                     if self.current_char == '=':
                         self.advance()
                         return Token(TokenType.LESS_EQUAL, '<=', start_line, start_column)
-                    return Token(TokenType.LESS, '<', start_line, start_column)
-                
-                elif self.current_char == '!':
-                    self.advance()
-                    if self.current_char == '=':
+                    elif self.current_char == '<':
                         self.advance()
-                        return Token(TokenType.NOT_EQUAL, '!=', start_line, start_column)
-                    return Token(TokenType.NOT, '!', start_line, start_column)
+                        return Token(TokenType.LEFT_SHIFT, '<<', start_line, start_column)
+                    return Token(TokenType.LESS, '<', start_line, start_column)
                 
                 elif self.current_char == '&':
                     self.advance()
-                    if self.current_char == '&':
-                        self.advance()
-                        return Token(TokenType.AND, '&&', start_line, start_column)
                     return Token(TokenType.BITWISE_AND, '&', start_line, start_column)
                 
                 elif self.current_char == '|':
                     self.advance()
-                    if self.current_char == '|':
-                        self.advance()
-                        return Token(TokenType.OR, '||', start_line, start_column)
                     return Token(TokenType.BITWISE_OR, '|', start_line, start_column)
                 
                 elif self.current_char == '^':
                     self.advance()
                     return Token(TokenType.BITWISE_XOR, '^', start_line, start_column)
-                
-                elif self.current_char == '~':
-                    self.advance()
-                    return Token(TokenType.BITWISE_NOT, '~', start_line, start_column)
                 
                 elif self.current_char == '[':
                     self.advance()
@@ -354,6 +353,17 @@ class Lexer:
                 elif self.current_char == ',':
                     self.advance()
                     return Token(TokenType.COMMA, ',', start_line, start_column)
+                
+                elif self.current_char == '$':
+                    self.advance()
+                    if self.current_char == '[':
+                        self.advance()
+                        var_name = self.get_identifier()
+                        if self.current_char != ']':
+                            self.error("Expected ']' after variable name in interpolation")
+                        self.advance()
+                        return Token(TokenType.INTERPOLATION, var_name, start_line, start_column)
+                    return Token(TokenType.DOLLAR, '$', start_line, start_column)
                 
                 else:
                     self.error(f"Invalid character: {self.current_char}")
