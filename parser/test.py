@@ -1,8 +1,17 @@
 tokens = [
-    ('VAR', 'var'),
-    ('IDENTIFIER', 'x'),
-    ('EQUAL', '='),
-    ('STRING', '"HELLO"'),
+    ('PRINT', '='),
+    ("LPAREN", "("),
+        ("IDENTIFIER", "ALPAH"),
+        ("MULTIPLY", "*"),
+        ("LPAREN", "("),
+            ("NUMBER", "3"),
+            ("PLUS", "+"),
+            ("NUMBER", "4"),
+            ("PLUS", "+"),
+            ("NUMBER", "4"),
+        ("RPAREN", ")"),
+    ("RPAREN", ")"),
+
     ('NEWLINE', '\n')
 ]
 

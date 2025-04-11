@@ -21,21 +21,21 @@
 # var matrix[2][3]
 # var mat = [[1,2],[3,4]]
 
+from parser_value_sequence import parseValueSequence
 
-
-def getValue(token, current_index):
-    if token[0] == "STRING":
-        content_type = "stringLiteral"
-    elif token[0] == "NUMBER":
-        content_type = "numberLiteral"
-    elif token[0] == "BOOLEAN":
-        content_type = "booleanLiteral"
-    else:
-        raise SyntaxError(f"Expected STRING, NUMBER, BOOLEAN but got {token[1]} at position {current_index}")
+# def getValue(token, current_index):
+#     if token[0] == "STRING":
+#         content_type = "stringLiteral"
+#     elif token[0] == "NUMBER":
+#         content_type = "numberLiteral"
+#     elif token[0] == "BOOLEAN":
+#         content_type = "booleanLiteral"
+#     else:
+#         raise SyntaxError(f"Expected STRING, NUMBER, BOOLEAN but got {token[1]} at position {current_index}")
     
-    content = token[1]
-    current_index += 1
-    return content, content_type, current_index
+#     content = token[1]
+#     current_index += 1
+#     return content, content_type, current_index
 
 
 def getzeroes(x):
@@ -86,8 +86,8 @@ def parseArrayLiteral(tokens, current_index):
                 sub_array, current_index = parse_inner_array(tokens, current_index)
                 values.append(sub_array)
             elif tokens[current_index][0] in ["NUMBER", "STRING", "BOOLEAN"]:
-                content, content_type, current_index = getValue(tokens[current_index], current_index)
-                values.append({"type": content_type, "value": content})
+                value, current_index = parseValueSequence(tokens[current_index], current_index)
+                values.append(value)
             elif tokens[current_index][0] == "COMMA":
                 current_index += 1
             else:
@@ -140,8 +140,8 @@ def parser_variable_declaration(tokens, current_index):
         if tokens[current_index][0] == "LBRACKET":
             ast_node["value"], current_index = parseArrayLiteral(tokens, current_index)
 
-        elif tokens[current_index][0] in ["NUMBER", "STRING", "BOOLEAN"]:
-            content, content_type, current_index = getValue(tokens[current_index], current_index)
+        elif tokens[current_index][0] in ["NUMBER", "STRING", "BOOLEAN","LPAREN","IDENTIFIER"]:
+            values,current_index=parseValueSequence(tokens,current_index)
 
             if tokens[current_index][0] != "NEWLINE":
                 raise SyntaxError(f"Expected NEWLINE after value but got {tokens[current_index][1]} at position {current_index}")
@@ -149,7 +149,7 @@ def parser_variable_declaration(tokens, current_index):
             ast_node["value"] = {
                 "type": "normalVariable",
                 "dimensions": 1,
-                "values": [{"type": content_type, "value": content}]
+                "values":values
             }
 
             current_index += 1  # skip NEWLINE
