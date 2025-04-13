@@ -78,6 +78,8 @@ def parseArraySizeValues(tokens, current_index):
 def parseArrayLiteral(tokens, current_index):
     # assumes we are at LBRACKET already
     def parse_inner_array(tokens, current_index):
+        import pdb;
+        # pdb.set_trace()
         values = []
         current_index += 1  # skip LBRACKET
 
@@ -86,7 +88,10 @@ def parseArrayLiteral(tokens, current_index):
                 sub_array, current_index = parse_inner_array(tokens, current_index)
                 values.append(sub_array)
             elif tokens[current_index][0] in ["NUMBER", "STRING", "BOOLEAN"]:
-                value, current_index = parseValueSequence(tokens[current_index], current_index)
+                # pdb.set_trace()
+                value, current_index = parseValueSequence(tokens, current_index)
+                # pdb.set_trace()
+
                 values.append(value)
             elif tokens[current_index][0] == "COMMA":
                 current_index += 1

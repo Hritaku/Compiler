@@ -1,9 +1,3 @@
-COMMENT This is a test file for the MiniLang lexer
-
-COMMENTSTART
-This is a multi-line comment
-testing the lexer's comment handling
-COMMENTEND
 
 var x = 10
 var name = "Shivam"
@@ -12,53 +6,3 @@ var arr = [1,2,3]
 var arr[5]
 var matrix[2][3]
 var mat = [[1,2],[3,4]]
-
-print x
-print name
-print flag
-print arr
-print matrix
-print mat
-
-IF x > 10
-    print "x is greater than 10"
-ELSE
-    print "x is less than or equal to 10"
-
-LOOP var i = 0, 10, 1
-    print i
-    IF i == 5
-        MOVEOUT
-    NEXT
-
-var sum = 10 + 20
-var diff = 30 - 10
-var prod = 5 * 6
-var div = 20 / 4
-var mod = 10 % 3
-
-var result = TRUE AND FALSE
-var result = TRUE OR FALSE
-var result = NOT TRUE
-var result = TRUE XOR FALSE
-
-fn add(a, b)
-    RETURN a + b
-
-READ x
-print x
-println
-print "Hello"
-print $[variable]
-
-var x = (10 + 20) * 3
-var arr = [1+2, 3*4, 5/2]
-var mat = [[1+1, 2*2], [3-1, 4/2]]
-
-var _name = 10
-var name123 = 10
-var str = "Hello\nWorld"
-var x = 10 + -5
-var arr = []
-var mat = [[]]
-

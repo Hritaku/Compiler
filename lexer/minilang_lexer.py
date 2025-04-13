@@ -17,8 +17,6 @@ class TokenType(Enum):
     PRINTLN = 'PRINTLN'
     NEXT = 'NEXT'
     MOVEOUT = 'MOVEOUT'
-    TRUE = 'TRUE'
-    FALSE = 'FALSE'
     FN = 'FN'
     RETURN = 'RETURN'
     AND = 'AND'
@@ -67,6 +65,7 @@ class TokenType(Enum):
     NUMBER = 'NUMBER'
     STRING = 'STRING'
     IDENTIFIER = 'IDENTIFIER'
+    BOOLEAN = 'BOOLEAN'
     NEWLINE = 'NEWLINE'
     EOF = 'EOF'
 
@@ -139,6 +138,11 @@ class Lexer:
         while self.current_char is not None and (self.current_char.isalnum() or self.current_char == '_'):
             result += self.current_char
             self.advance()
+        
+        # Check if it's a boolean value
+        if result.upper() in ['TRUE', 'FALSE']:
+            return Token(TokenType.BOOLEAN, result.lower(), self.line, self.column)
+        
         return result
     
     def get_string(self):
@@ -184,6 +188,9 @@ class Lexer:
                 
                 if self.current_char.isalpha() or self.current_char == '_':
                     identifier = self.get_identifier()
+                    if isinstance(identifier, Token):  # If it's a boolean token, return it
+                        return identifier
+                        
                     # Special case for var and print - always lowercase
                     if identifier.upper() in ['VAR', 'PRINT']:
                         return Token(TokenType.VAR if identifier.upper() == 'VAR' else TokenType.PRINT, 
@@ -201,25 +208,11 @@ class Lexer:
                             self.advance()
                         return Token(TokenType.COMMENT, comment.strip(), start_line, start_column)
                     elif identifier.upper() == 'COMMENTSTART':
-                        # Skip everything until COMMENTEND
-                        comment = ''
-                        while True:
-                            # Skip to next word
-                            while self.current_char is not None and not (self.current_char.isalpha() or self.current_char == '_'):
-                                if self.current_char == '\n':
-                                    comment += self.current_char
-                                else:
-                                    comment += ' '
-                                self.advance()
-                            if self.current_char is None:
-                                self.error("Unclosed multi-line comment")
-                            # Check if it's COMMENTEND
-                            pos = self.pos
-                            word = self.get_identifier()
-                            if word.upper() == 'COMMENTEND':
-                                return Token(TokenType.COMMENT, comment.strip(), start_line, start_column)
-                            # Not COMMENTEND, add to comment and continue
-                            comment += word
+                        # Return COMMENTSTART token
+                        return Token(TokenType.COMMENTSTART, 'COMMENTSTART', start_line, start_column)
+                    elif identifier.upper() == 'COMMENTEND':
+                        # Return COMMENTEND token
+                        return Token(TokenType.COMMENTEND, 'COMMENTEND', start_line, start_column)
                     
                     # For all other keywords, must be uppercase
                     upper_identifier = identifier.upper()
@@ -234,8 +227,6 @@ class Lexer:
                         'PRINTLN': TokenType.PRINTLN,
                         'NEXT': TokenType.NEXT,
                         'MOVEOUT': TokenType.MOVEOUT,
-                        'TRUE': TokenType.TRUE,
-                        'FALSE': TokenType.FALSE,
                         'FN': TokenType.FN,
                         'RETURN': TokenType.RETURN,
                         'AND': TokenType.AND,
@@ -247,6 +238,7 @@ class Lexer:
                     if upper_identifier in keyword_map:
                         return Token(keyword_map[upper_identifier], identifier, start_line, start_column)
                     
+                    # If it's not a keyword, it's an identifier
                     return Token(TokenType.IDENTIFIER, identifier, start_line, start_column)
                 
                 if self.current_char.isdigit():
@@ -392,7 +384,7 @@ def tokenize_file(input_file, output_file):
         # Write tokens to output file
         with open(output_file, 'w') as f:
             for token_type, token_value in tokens:
-                f.write(f"({token_type}, {repr(token_value)})\n")
+                f.write(f"('{token_type}', {repr(token_value)}),\n")
         
         return tokens
     except Exception as e:

@@ -41,8 +41,12 @@ def parseArithmeticExpression(tokens, current_index):
 def parseValueSequence(tokens, current_index):
     values = []
 
+    import pdb;
+    # pdb.set_trace()
+
     while current_index < len(tokens) and tokens[current_index][0] not in ["NEWLINE", "COMMA","RBRACKET"]:
         token_type, token_value = tokens[current_index]
+        # pdb.set_trace()
 
         if token_type == "NUMBER":
             values.append({
@@ -81,5 +85,6 @@ def parseValueSequence(tokens, current_index):
 
         else:
             raise SyntaxError(f"Unexpected token {token_type} ({token_value}) at position {current_index}")
-
+    import pdb
+    # pdb.set_trace()
     return values, current_index
