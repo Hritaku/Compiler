@@ -104,14 +104,20 @@ def parseArrayLiteral(tokens, current_index):
     values, current_index = parse_inner_array(tokens, current_index)
 
     # determine dimensions
-    if all(isinstance(v, dict) for v in values):
+    if all(isinstance(v, list) and len(v) == 1 and isinstance(v[0], dict) for v in values):
+        # Example: [[{'type': ..., 'value': ...}], ...]
         dimensions = [len(values)]  # 1D
-    elif all(isinstance(v, list) for v in values):
+    elif all(
+        isinstance(v, list) and 
+        all(isinstance(cell, list) and len(cell) == 1 and isinstance(cell[0], dict) for cell in v)
+        for v in values
+    ):
+        # Example: [[[{...}], [{...}]], [[{...}], [{...}]]]
         row_count = len(values)
         col_count = len(values[0]) if row_count > 0 else 0
         dimensions = [row_count, col_count]  # 2D
     else:
-        raise SyntaxError("Mixed array levels not allowed")
+        raise SyntaxError("Mixed or invalid array structure")
     
     if(tokens[current_index][0]!="NEWLINE") :
         print("error agya")

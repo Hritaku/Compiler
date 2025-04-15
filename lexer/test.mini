@@ -1,8 +1,6 @@
-
-var x = 10
-var name = "Shivam"
-var flag = TRUE
-var arr = [1,2,3]
-var arr[5]
-var matrix[2][3]
-var mat = [[1,2],[3,4]]
+fn sum(a,b)
+BEGIN
+    var c=6
+    print c 
+    RETURN c
+END

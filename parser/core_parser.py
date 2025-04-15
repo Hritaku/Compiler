@@ -5,6 +5,7 @@ from parser_comment import parser_comment
 from parser_print import parser_print
 from parser_function import parser_function
 from parser_read import parser_read
+from parser_return import parser_return
 
 def parse_condition(tokens, current_index):
     """Parse a simple condition"""
@@ -37,7 +38,11 @@ def parse_condition(tokens, current_index):
     }, current_index
 
 def parser(tokens, current_index=0, innerCall=False):
+
+    # import pdb;
+    # pdb.set_trace()
     ast = []
+    print('inside parser function ')
 
     while current_index < len(tokens):
         if tokens[current_index][0] == 'VAR':
@@ -48,9 +53,15 @@ def parser(tokens, current_index=0, innerCall=False):
             if node:
                 ast.append(node)
         elif tokens[current_index][0] in ['PRINT', 'PRINTLN']:
+
             node, current_index = parser_print(tokens, current_index)
             if node:
                 ast.append(node)
+            print("got back")
+            print(current_index)
+            # import pdb;
+            # pdb.set_trace()
+            
         elif tokens[current_index][0] == 'FN':
             node, current_index = parser_function(tokens, current_index)
             if node:
@@ -70,8 +81,15 @@ def parser(tokens, current_index=0, innerCall=False):
                 raise SyntaxError("Unexpected 'END'")
         elif tokens[current_index][0] == "NEWLINE":
             current_index += 1
+        elif tokens[current_index][0]=="RETURN":
+            node,current_index=parser_return(tokens,current_index)
+            ast.append(node)
+            print(current_index)
         else:
             # Allow other tokens to be handled by specialized parsers
             current_index += 1
+
+        # import pdb;
+        # pdb.set_trace()
 
     return ast
