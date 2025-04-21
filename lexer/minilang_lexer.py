@@ -383,8 +383,10 @@ def tokenize_file(input_file, output_file):
         
         # Write tokens to output file
         with open(output_file, 'w') as f:
+            f.write('[')
             for token_type, token_value in tokens:
                 f.write(f"('{token_type}', {repr(token_value)}),\n")
+            f.write(']')
         
         return tokens
     except Exception as e:

@@ -85,6 +85,8 @@ def parser(tokens, current_index=0, innerCall=False):
             node,current_index=parser_return(tokens,current_index)
             ast.append(node)
             print(current_index)
+        elif tokens[current_index][0]=="EOF":
+            return ast
         else:
             # Allow other tokens to be handled by specialized parsers
             current_index += 1

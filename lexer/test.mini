@@ -1,6 +1,11 @@
 fn sum(a,b)
 BEGIN
-    var c=6
-    print c 
-    RETURN c
+    READ c
+    var d=(a+b)
+    PRINT c
+    RETURN d
 END
+
+print a
+
+var abc="hello"
