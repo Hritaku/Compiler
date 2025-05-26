@@ -1,0 +1,100 @@
+COMMENT JIT Benchmark Program
+COMMENT This program tests the performance of the JIT compiler vs the Python code generator
+
+fn fibonacci(n)
+BEGIN
+    IF n <= 1
+    BEGIN
+        RETURN n
+    END
+    ELSE
+    BEGIN
+        RETURN fibonacci(n-1) + fibonacci(n-2)
+    END
+END
+
+fn factorial(n)
+BEGIN
+    IF n <= 1
+    BEGIN
+        RETURN 1
+    END
+    ELSE
+    BEGIN
+        RETURN n * factorial(n-1)
+    END
+END
+
+fn bubble_sort(arr, size)
+BEGIN
+    LOOP var i = 0, size-2, 1
+    BEGIN
+        LOOP var j = 0, size-i-2, 1
+        BEGIN
+            IF arr[j] > arr[j+1]
+            BEGIN
+                var temp = arr[j]
+                arr[j] = arr[j+1]
+                arr[j+1] = temp
+            END
+        END
+    END
+    RETURN 0
+END
+
+COMMENT Performance test 1: Compute Fibonacci numbers
+println "Performance Test 1: Fibonacci Calculation"
+println "=========================================="
+
+var fib_result = 0
+LOOP var i = 1, 25, 1
+BEGIN
+    fib_result = fibonacci(i)
+    println "Fibonacci(", i, ") =", fib_result
+END
+
+COMMENT Performance test 2: Compute factorials
+println "\nPerformance Test 2: Factorial Calculation"
+println "=========================================="
+
+var fact_result = 0
+LOOP var i = 1, 12, 1
+BEGIN
+    fact_result = factorial(i)
+    println "Factorial(", i, ") =", fact_result
+END
+
+COMMENT Performance test 3: Array sorting
+println "\nPerformance Test 3: Bubble Sort"
+println "============================="
+
+var arr[10]
+LOOP var i = 0, 9, 1
+BEGIN
+    arr[i] = 10 - i
+END
+
+println "Original array:"
+LOOP var i = 0, 9, 1
+BEGIN
+    print arr[i], " "
+END
+println
+
+bubble_sort(arr, 10)
+
+println "Sorted array:"
+LOOP var i = 0, 9, 1
+BEGIN
+    print arr[i], " "
+END
+println
+
+COMMENT Return sum of sorted array as result
+var sum = 0
+LOOP var i = 0, 9, 1
+BEGIN
+    sum = sum + arr[i]
+END
+
+RETURN sum 

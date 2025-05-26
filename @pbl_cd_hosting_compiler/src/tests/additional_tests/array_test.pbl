@@ -1,0 +1,41 @@
+COMMENT Array Test for PBL JIT Compiler
+
+var arr[10]     COMMENT Declare an array of size 10
+
+COMMENT Initialize array with values 10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+arr[0] = 10
+arr[1] = 9
+arr[2] = 8
+arr[3] = 7
+arr[4] = 6
+arr[5] = 5
+arr[6] = 4
+arr[7] = 3
+arr[8] = 2
+arr[9] = 1
+
+COMMENT Print original array
+println "Original array:"
+LOOP var i = 0, 9, 1
+BEGIN
+    print arr[i], " "
+END
+println
+
+COMMENT Calculate sum of array elements (10+9+8+7+6+5+4+3+2+1 = 55)
+var sum = 0
+
+sum = sum + arr[0]
+sum = sum + arr[1]
+sum = sum + arr[2]
+sum = sum + arr[3]
+sum = sum + arr[4]
+sum = sum + arr[5]
+sum = sum + arr[6]
+sum = sum + arr[7]
+sum = sum + arr[8]
+sum = sum + arr[9]
+
+println "Sum of array:", sum
+
+RETURN sum 

@@ -1,0 +1,68 @@
+COMMENT Intensive Calculation Benchmark
+
+println "Intensive Calculation Benchmark"
+println "=============================="
+
+COMMENT Compute sum of squares from 1 to N
+fn sum_of_squares(n)
+BEGIN
+    var sum = 0
+    LOOP var i = 1, n, 1
+    BEGIN
+        sum = sum + (i * i)
+    END
+    RETURN sum
+END
+
+COMMENT Compute Fibonacci number (iterative)
+fn fibonacci(n)
+BEGIN
+    IF n <= 1
+    BEGIN
+        RETURN n
+    END
+    
+    var a = 0
+    var b = 1
+    var c = 0
+    
+    LOOP var i = 2, n, 1
+    BEGIN
+        c = a + b
+        a = b
+        b = c
+    END
+    
+    RETURN b
+END
+
+COMMENT Run intensive calculations
+println "Starting intensive calculations..."
+
+var total = 0
+
+COMMENT Do many calculations in a loop
+LOOP var i = 1, 1000, 1
+BEGIN
+    total = total + sum_of_squares(100)
+    
+    IF i % 100 = 0
+    BEGIN
+        println "Completed", i, "iterations"
+    END
+END
+
+println "Computing Fibonacci numbers..."
+LOOP var i = 1, 30, 1
+BEGIN
+    var fib = fibonacci(i)
+    IF i % 5 = 0
+    BEGIN
+        println "Fibonacci(", i, ") =", fib
+    END
+    total = total + fib
+END
+
+println "Total result:", total
+
+RETURN total 

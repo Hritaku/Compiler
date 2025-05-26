@@ -1,0 +1,40 @@
+COMMENT Factorial calculator example for PBL
+
+fn factorial(n)
+BEGIN
+    IF n <= 1
+    BEGIN
+        RETURN 1
+    END
+    ELSE
+    BEGIN
+        RETURN n * factorial(n-1)
+    END
+END
+
+COMMENT Calculate factorial of numbers 1 through 10
+println "Factorial Calculator"
+println "==================="
+
+LOOP var i = 1, 10, 1
+BEGIN
+    println "factorial(", i, ") =", factorial(i)
+END
+
+COMMENT Performance test - calculate factorial(10) many times
+println "\nPerformance test - calculating factorial(10) 100,000 times"
+
+var sum = 0
+LOOP var i = 1, 100000, 1
+BEGIN
+    sum = sum + factorial(10)
+    
+    IF i % 25000 = 0
+    BEGIN
+        println "Completed", i, "iterations"
+    END
+END
+
+println "Sum of all calculations:", sum
+
+RETURN sum 

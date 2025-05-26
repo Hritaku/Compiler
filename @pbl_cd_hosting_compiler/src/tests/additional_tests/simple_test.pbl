@@ -1,0 +1,11 @@
+COMMENT Simple Test for PBL JIT Compiler
+
+var x = 10
+var y = 20
+var z = x + y
+
+println "x =", x
+println "y =", y
+println "z = x + y =", z
+
+RETURN z 

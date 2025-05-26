@@ -1,0 +1,223 @@
+/* Custom styles for CLIDE web application */
+
+/* Overall layout */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+}
+
+/* Code Editor styling */
+.CodeMirror {
+    height: 100%;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid #ddd;
+}
+
+/* Add some padding to the top bar */
+#top-bar {
+    padding: 8px 15px;
+}
+
+/* Make sure content doesn't overflow */
+.overflow-auto {
+    overflow-y: auto !important;
+}
+
+/* Custom styling for the tabs */
+.nav-tabs .nav-link {
+    padding: 5px 10px;
+    font-size: 14px;
+}
+
+/* Custom styling for the run button */
+#run-button {
+    font-weight: bold;
+}
+
+/* Documentation section styling */
+#docs-content {
+    line-height: 1.6;
+    font-size: 0.9rem;
+    overflow: auto;
+}
+
+#docs-content h1 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+#docs-content h2 {
+    font-size: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+#docs-content h3 {
+    font-size: 1.2rem;
+    margin-top: 1.2rem;
+}
+
+#docs-content pre {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    overflow-x: auto;
+}
+
+#docs-content code {
+    background-color: #f1f1f1;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+}
+
+/* Output and compiler tabs styling */
+#output-console, #lexer-output, #parser-output, #semantic-output, #codegen-output {
+    min-height: 150px;
+    white-space: pre-wrap;
+    font-size: 13px;
+    overflow: auto;
+}
+
+/* Add shadow to cards */
+.card {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+    position: relative;
+}
+
+/* Make sure content areas fill their containers */
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Resizable panels */
+.docs-panel, .output-panel, .compiler-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+.resize-handle {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background-color: #f0f0f0;
+    cursor: ns-resize;
+    z-index: 10;
+    transition: background-color 0.2s;
+}
+
+.resize-handle:hover {
+    background-color: #ddd;
+}
+
+.resize-handle:active {
+    background-color: #aaa;
+}
+
+.vertical-resize-handle {
+    position: relative;
+    width: 10px;
+    background-color: #f0f0f0;
+    cursor: ew-resize;
+    z-index: 10;
+    transition: background-color 0.2s;
+}
+
+.vertical-resize-handle:hover,
+.vertical-resize-handle:active {
+    background-color: #aaa;
+}
+
+/* Cursor styles during resizing */
+.resizing-ns {
+    cursor: ns-resize !important;
+}
+
+.resizing-ew {
+    cursor: ew-resize !important;
+}
+
+/* Ensure left and right panels fill available space */
+.left-panel, .right-panel {
+    height: 100%;
+    transition: width 0.05s ease;
+}
+
+/* Improve scrolling in the main container */
+#main-content-split {
+    height: calc(100vh - 60px); /* Adjust based on top-bar height */
+}
+
+/* Make the output console content visible with proper scrolling */
+#output-console {
+    overflow-y: auto;
+    max-height: 100%;
+}
+
+/* Ensure proper spacing for resizable panels */
+.card {
+    margin-bottom: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    #main-content-split {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .vertical-resize-handle {
+        display: none;
+    }
+    
+    .left-panel, .right-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex-basis: auto !important;
+    }
+    
+    #docs-panel {
+        margin-bottom: 20px;
+    }
+}
+
+/* Documentation section styling */
+#docs-panel {
+    transition: height 0.3s ease;
+    overflow: hidden;
+}
+
+#docs-panel .card-header {
+    cursor: pointer;
+    user-select: none;
+}
+
+#docs-content {
+    transition: all 0.3s ease;
+}
+
+#toggle-docs {
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    margin-left: auto;
+}
+
+#toggle-docs:hover {
+    background-color: #e0e0e0;
+} 

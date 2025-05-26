@@ -1,0 +1,22 @@
+COMMENT Factorial calculation test program
+
+fn factorial(n)
+BEGIN
+    IF n <= 1
+    BEGIN
+        RETURN 1
+    END
+    ELSE
+    BEGIN
+        RETURN n * factorial(n - 1)
+    END
+END
+
+println "Factorial Calculator"
+println "====================="
+
+LOOP var i = 1, 10, 1
+BEGIN
+    var result = factorial(i)
+    println "Factorial of", i, "=", result
+END 

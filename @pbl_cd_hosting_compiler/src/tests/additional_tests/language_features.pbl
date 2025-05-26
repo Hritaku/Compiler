@@ -1,0 +1,108 @@
+COMMENT PBL Language Features Test
+COMMENT This program tests various language features.
+
+fn test_arithmetic()
+BEGIN
+    println "Testing arithmetic operations:"
+    var a = 10
+    var b = 3
+    
+    println "  Addition:", a + b
+    println "  Subtraction:", a - b
+    println "  Multiplication:", a * b
+    println "  Division:", a / b
+    println "  Modulus:", a % b
+END
+
+fn test_logical()
+BEGIN
+    println "Testing logical operations:"
+    var x = TRUE
+    var y = FALSE
+    
+    println "  AND:", x AND y
+    println "  OR:", x OR y
+    println "  NOT:", NOT x
+    println "  XOR:", x XOR y
+END
+
+fn test_conditional(n)
+BEGIN
+    println "Testing conditional statements with", n
+    
+    IF n > 0
+    BEGIN
+        println "  n is positive"
+    END
+    ELSE IF n == 0
+    BEGIN
+        println "  n is zero"
+    END
+    ELSE
+    BEGIN
+        println "  n is negative"
+    END
+    
+    RETURN n * 2
+END
+
+fn test_nested_loops()
+BEGIN
+    println "Testing nested loops:"
+    
+    LOOP var i = 1, 3, 1
+    BEGIN
+        print "  Outer loop", i, ": "
+        
+        LOOP var j = 1, 3, 1
+        BEGIN
+            print j, " "
+            
+            IF j == 2 AND i == 2
+            BEGIN
+                println "(breaking inner loop)"
+                MOVEOUT
+            END
+        END
+        
+        println ""
+    END
+END
+
+println "PBL Language Features Test"
+println "=========================="
+println ""
+
+test_arithmetic()
+println ""
+
+test_logical()
+println ""
+
+var result = test_conditional(5)
+println "  Result:", result
+println ""
+
+var negative_result = test_conditional(-3)
+println "  Result:", negative_result
+println ""
+
+test_nested_loops()
+println ""
+
+println "String operations:"
+var first = "Hello"
+var last = "World"
+var message = first + ", " + last + "!"
+println "  Concatenated:", message
+println ""
+
+println "Array operations:"
+var numbers = [10, 20, 30, 40, 50]
+println "  Array length:", LEN(numbers)
+println "  First element:", numbers[0]
+println "  Last element:", numbers[LEN(numbers) - 1]
+numbers[2] = 99
+println "  Modified array:", numbers
+
+println "All tests completed successfully!" 

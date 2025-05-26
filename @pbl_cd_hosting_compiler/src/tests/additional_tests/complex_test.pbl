@@ -1,0 +1,85 @@
+COMMENT BEGIN
+  This is a complex PBL program that tests multiple language features:
+  - Functions and recursion
+  - Arrays and array operations
+  - Loops and loop control
+  - Conditional statements
+  - Variable declarations and arithmetic
+  - String operations
+COMMENT END
+
+fn fibonacci(n)
+BEGIN
+    IF n <= 0
+    BEGIN
+        RETURN 0
+    END
+    ELSE IF n == 1
+    BEGIN
+        RETURN 1
+    END
+    ELSE
+    BEGIN
+        RETURN fibonacci(n - 1) + fibonacci(n - 2)
+    END
+END
+
+fn print_array(arr)
+BEGIN
+    println "Array contents:"
+    LOOP var i = 0, LEN(arr) - 1, 1
+    BEGIN
+        println "  Index", i, "=", arr[i]
+    END
+END
+
+fn modify_array(arr)
+BEGIN
+    LOOP var i = 0, LEN(arr) - 1, 1
+    BEGIN
+        arr[i] = arr[i] * 2
+    END
+    RETURN arr
+END
+
+COMMENT Initialize variables and print welcome message
+var name = "PBL"
+var version = "1.0"
+println "Welcome to", name, "version", version, "test program!"
+
+COMMENT Generate Fibonacci sequence
+println "\nFibonacci Sequence:"
+var fib_array = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+LOOP var i = 0, 9, 1
+BEGIN
+    fib_array[i] = fibonacci(i)
+END
+
+print_array(fib_array)
+
+COMMENT Test array modification
+println "\nModifying array (doubling each element)..."
+var modified = modify_array(fib_array)
+print_array(modified)
+
+COMMENT Test conditional execution and loop control
+println "\nTesting loop control:"
+LOOP var i = 0, 20, 1
+BEGIN
+    IF i > 15
+    BEGIN
+        println "  Reached limit, breaking out of loop"
+        MOVEOUT
+    END
+    
+    IF i % 2 == 0
+    BEGIN
+        println "  Even number:", i
+    END
+    ELSE
+    BEGIN
+        NEXT
+    END
+END
+
+println "\nTest program completed successfully!" 

@@ -1,0 +1,55 @@
+COMMENT Debug Array Test for PBL JIT Compiler (version 2)
+
+COMMENT Declare an array of size 5 (smaller for easier debugging)
+var arr[5]
+
+COMMENT Initialize array with easy to recognize values
+println "Initializing array..."
+arr[0] = 10
+println "Set arr[0] =", arr[0]
+arr[1] = 20
+println "Set arr[1] =", arr[1]
+arr[2] = 30
+println "Set arr[2] =", arr[2]
+arr[3] = 40
+println "Set arr[3] =", arr[3]
+arr[4] = 50
+println "Set arr[4] =", arr[4]
+
+COMMENT Print original array
+println "Original array:"
+LOOP var i = 0, 4, 1
+BEGIN
+    print arr[i], " "
+END
+println
+
+COMMENT Calculate sum of array
+println "Calculating sum..."
+var sum = 0
+println "Initial sum =", sum
+
+COMMENT Add elements one by one with prints between each operation
+println "Adding arr[0] =", arr[0]
+sum = sum + arr[0]
+println "Sum after adding arr[0] =", sum
+
+println "Adding arr[1] =", arr[1]
+sum = sum + arr[1]
+println "Sum after adding arr[1] =", sum
+
+println "Adding arr[2] =", arr[2]
+sum = sum + arr[2]
+println "Sum after adding arr[2] =", sum
+
+println "Adding arr[3] =", arr[3]
+sum = sum + arr[3]
+println "Sum after adding arr[3] =", sum
+
+println "Adding arr[4] =", arr[4]
+sum = sum + arr[4]
+println "Sum after adding arr[4] =", sum
+
+println "Final sum of array:", sum
+
+RETURN sum 

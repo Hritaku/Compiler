@@ -1,0 +1,36 @@
+COMMENT Simple Recursive Factorial Benchmark
+
+println "Simple Recursive Factorial Benchmark"
+println "==================================="
+
+fn factorial(n)
+BEGIN
+    IF n <= 1
+    BEGIN
+        RETURN 1
+    END
+    ELSE
+    BEGIN
+        RETURN n * factorial(n-1)
+    END
+END
+
+COMMENT Calculate and print factorials 1-12
+println "Computing factorials 1-12:"
+
+LOOP var i = 1, 12, 1
+BEGIN
+    var result = factorial(i)
+    println "Factorial of", i, "=", result
+END
+
+COMMENT Run the calculation multiple times to stress test
+var sum = 0
+LOOP var i = 1, 100, 1
+BEGIN
+    sum = sum + factorial(10)
+END
+
+println "Sum of 100 factorial(10) calculations:", sum
+
+RETURN sum 

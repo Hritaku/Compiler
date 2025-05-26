@@ -1,0 +1,32 @@
+COMMENT Recursive Factorial Benchmark for JIT Performance Testing
+
+println "Recursive Factorial Benchmark"
+println "============================="
+
+fn factorial(n)
+BEGIN
+    IF n <= 1
+    BEGIN
+        RETURN 1
+    END
+    ELSE
+    BEGIN
+        RETURN n * factorial(n-1)
+    END
+END
+
+COMMENT Calculate and print factorials
+println "Computing factorials 1-20:"
+
+LOOP var i = 1, 20, 1
+BEGIN
+    var result = factorial(i)
+    println "Factorial of", i, "=", result
+END
+
+COMMENT Run heavy calculation to stress test performance
+println "Heavy calculation:"
+var result = factorial(20)
+println "Result:", result
+
+RETURN result 

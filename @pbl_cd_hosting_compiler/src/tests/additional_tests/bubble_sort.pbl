@@ -1,0 +1,57 @@
+COMMENT Bubble sort implementation in PBL
+
+fn print_array(arr)
+BEGIN
+    print "["
+    LOOP var i = 0, LEN(arr) - 1, 1
+    BEGIN
+        print arr[i]
+        IF i < LEN(arr) - 1
+        BEGIN
+            print ", "
+        END
+    END
+    println "]"
+END
+
+fn bubble_sort(arr)
+BEGIN
+    var n = LEN(arr)
+    var swapped = TRUE
+    
+    LOOP var i = 0, n - 2, 1
+    BEGIN
+        swapped = FALSE
+        
+        LOOP var j = 0, n - i - 2, 1
+        BEGIN
+            IF arr[j] > arr[j + 1]
+            BEGIN
+                var temp = arr[j]
+                arr[j] = arr[j + 1]
+                arr[j + 1] = temp
+                swapped = TRUE
+            END
+        END
+        
+        IF NOT swapped
+        BEGIN
+            MOVEOUT
+        END
+    END
+    
+    RETURN arr
+END
+
+println "Bubble Sort Implementation"
+println "=========================="
+
+var numbers = [64, 34, 25, 12, 22, 11, 90]
+
+println "Original array:"
+print_array(numbers)
+
+var sorted = bubble_sort(numbers)
+
+println "Sorted array:"
+print_array(sorted) 

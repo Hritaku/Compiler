@@ -1,0 +1,32 @@
+COMMENT A simple PBL program to test JIT compilation
+
+fn fibonacci(n)
+BEGIN
+    IF n <= 1
+    BEGIN
+        RETURN n
+    END
+    ELSE
+    BEGIN
+        RETURN fibonacci(n-1) + fibonacci(n-2)
+    END
+END
+
+var result = 0
+
+COMMENT Calculate fibonacci(10)
+result = fibonacci(10)
+
+println "Fibonacci(10) =", result
+
+COMMENT Test loop performance
+var sum = 0
+LOOP var i = 1, 100, 1
+BEGIN
+    sum = sum + i
+END
+
+println "Sum of numbers 1 to 100 =", sum
+
+COMMENT Return the final result
+RETURN sum 

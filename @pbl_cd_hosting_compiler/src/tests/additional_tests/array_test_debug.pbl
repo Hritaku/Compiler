@@ -1,0 +1,35 @@
+COMMENT Debug Array Test for PBL JIT Compiler
+
+var arr[10]     COMMENT Declare an array of size 10
+
+COMMENT Initialize array
+println "Initializing array..."
+LOOP var i = 0, 9, 1
+BEGIN
+    arr[i] = 10 - i
+    println "Set arr[", i, "] =", arr[i]
+END
+
+COMMENT Print original array
+println "Original array:"
+LOOP var i = 0, 9, 1
+BEGIN
+    print arr[i], " "
+END
+println
+
+COMMENT Calculate sum of array
+println "Calculating sum..."
+var sum = 0
+println "Initial sum =", sum
+LOOP var i = 0, 9, 1
+BEGIN
+    println "Processing index", i, ": arr[", i, "] =", arr[i]
+    sum = sum + arr[i]
+    println "Current sum =", sum
+END
+
+println "Final sum of array:", sum
+
+RETURN sum 
+ 

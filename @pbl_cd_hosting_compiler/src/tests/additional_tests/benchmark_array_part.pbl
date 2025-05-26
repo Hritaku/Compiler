@@ -1,0 +1,54 @@
+COMMENT Simplified Benchmark - Array Part Only
+
+fn bubble_sort(arr, size)
+BEGIN
+    LOOP var i = 0, size-2, 1
+    BEGIN
+        LOOP var j = 0, size-i-2, 1
+        BEGIN
+            IF arr[j] > arr[j+1]
+            BEGIN
+                var temp = arr[j]
+                arr[j] = arr[j+1]
+                arr[j+1] = temp
+            END
+        END
+    END
+    RETURN 0
+END
+
+COMMENT Performance test with array sorting
+println "Array Sorting Test"
+println "================="
+
+var arr[10]
+LOOP var i = 0, 9, 1
+BEGIN
+    arr[i] = 10 - i
+END
+
+println "Original array:"
+LOOP var i = 0, 9, 1
+BEGIN
+    print arr[i], " "
+END
+println
+
+bubble_sort(arr, 10)
+
+println "Sorted array:"
+LOOP var i = 0, 9, 1
+BEGIN
+    print arr[i], " "
+END
+println
+
+COMMENT Return sum of sorted array as result
+var sum = 0
+LOOP var i = 0, 9, 1
+BEGIN
+    sum = sum + arr[i]
+END
+
+println "Sum =", sum
+RETURN sum 

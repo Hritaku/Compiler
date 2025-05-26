@@ -1,0 +1,52 @@
+COMMENT Array manipulation example for PBL
+
+println "Array Manipulation Example"
+println "========================="
+
+COMMENT Create and initialize an array
+var arr[10]
+
+println "Initializing array with values..."
+LOOP var i = 0, 9, 1
+BEGIN
+    arr[i] = i * 10
+    println "arr[", i, "] =", arr[i]
+END
+
+COMMENT Find sum of array elements
+var sum = 0
+LOOP var i = 0, 9, 1
+BEGIN
+    sum = sum + arr[i]
+END
+
+println "\nSum of array elements:", sum
+
+COMMENT Find maximum value
+var max = arr[0]
+LOOP var i = 1, 9, 1
+BEGIN
+    IF arr[i] > max
+    BEGIN
+        max = arr[i]
+    END
+END
+
+println "Maximum value:", max
+
+COMMENT Reverse the array
+println "\nReversing the array..."
+LOOP var i = 0, 4, 1
+BEGIN
+    var temp = arr[i]
+    arr[i] = arr[9-i]
+    arr[9-i] = temp
+END
+
+COMMENT Print the reversed array
+LOOP var i = 0, 9, 1
+BEGIN
+    println "arr[", i, "] =", arr[i]
+END
+
+RETURN sum 

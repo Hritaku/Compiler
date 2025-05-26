@@ -1,0 +1,22 @@
+COMMENT PBL JIT Benchmark (Simplified)
+
+println "JIT Benchmark (Simplified)"
+
+var arr[100]     COMMENT Declare array of size 100
+
+COMMENT Initialize array with values
+LOOP var i = 0, 99, 1
+BEGIN
+    arr[i] = i * 2
+END
+
+COMMENT Sum up the array values
+var sum = 0
+LOOP var i = 0, 99, 1
+BEGIN
+    sum = sum + arr[i]
+END
+
+println "Sum of array elements:", sum
+
+RETURN sum 

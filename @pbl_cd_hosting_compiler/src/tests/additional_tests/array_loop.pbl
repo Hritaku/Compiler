@@ -1,0 +1,28 @@
+COMMENT Array Loop Test for PBL JIT Compiler
+
+var arr[10]
+
+COMMENT Initialize array with loop
+LOOP var i = 0, 9, 1
+BEGIN
+    arr[i] = i * 2
+END
+
+COMMENT Print array
+println "Array values:"
+LOOP var i = 0, 9, 1
+BEGIN
+    print arr[i], " "
+END
+println
+
+COMMENT Calculate sum with loop
+var sum = 0
+LOOP var i = 0, 9, 1
+BEGIN
+    sum = sum + arr[i]
+END
+
+println "Sum =", sum
+
+RETURN sum 

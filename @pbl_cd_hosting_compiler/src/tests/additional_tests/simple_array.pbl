@@ -1,0 +1,21 @@
+COMMENT Simple Array Test for PBL JIT Compiler
+
+var a[5]
+
+COMMENT Initialize array
+a[0] = 10
+a[1] = 20
+a[2] = 30
+a[3] = 40
+a[4] = 50
+
+COMMENT Print array
+println "Array values:"
+print a[0], " ", a[1], " ", a[2], " ", a[3], " ", a[4]
+println
+
+COMMENT Calculate sum
+var sum = a[0] + a[1] + a[2] + a[3] + a[4]
+println "Sum =", sum
+
+RETURN sum 

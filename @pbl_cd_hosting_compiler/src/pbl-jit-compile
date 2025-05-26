@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""
+PBL JIT Compiler Wrapper
+
+This script provides a command-line interface for the PBL JIT compiler.
+"""
+
+import os
+import sys
+import argparse
+from pathlib import Path
+
+# Add the project directory to the Python path
+script_dir = Path(__file__).resolve().parent
+sys.path.append(str(script_dir))
+
+# Add the project directory to Python path for the JIT compiler imports
+sys.path.insert(0, str(script_dir))
+
+# Fix the import path
+if os.path.exists(os.path.join(script_dir, "jit_compiler", "pbl_jit.py")):
+    sys.path.insert(0, os.path.join(script_dir, "jit_compiler"))
+
+# Import the JIT compiler
+try:
+    from jit_compiler.pbl_jit import compile_and_execute_pbl
+except ImportError as e:
+    print(f"Error: Could not import JIT compiler: {e}")
+    print("Make sure llvmlite is installed.")
+    print("Run: pip install llvmlite")
+    sys.exit(1)
+
+def main():
+    """Main entry point for the CLI tool."""
+    parser = argparse.ArgumentParser(
+        description="Compile and execute PBL code using LLVM JIT."
+    )
+    parser.add_argument(
+        "file",
+        help="PBL source file to compile and execute"
+    )
+    parser.add_argument(
+        "--debug",
+        action="store_true",
+        help="Enable debug output"
+    )
+    parser.add_argument(
+        "--benchmark",
+        action="store_true",
+        help="Run benchmark comparing JIT vs Python generation"
+    )
+    
+    args = parser.parse_args()
+    
+    # Check if file exists
+    if not os.path.exists(args.file):
+        print(f"Error: File '{args.file}' not found")
+        sys.exit(1)
+    
+    # Run benchmark if requested
+    if args.benchmark:
+        print("Running benchmark...")
+        try:
+            from jit_compiler.benchmark import run_benchmarks
+            run_benchmarks()
+            sys.exit(0)
+        except ImportError:
+            print("Error: Could not import benchmark module")
+            sys.exit(1)
+    
+    # Read the input file
+    with open(args.file, 'r') as f:
+        source_code = f.read()
+    
+    # Compile and execute
+    print(f"Compiling and executing {args.file}...")
+    print("-" * 60)
+    
+    success = compile_and_execute_pbl(source_code, debug=args.debug)
+    
+    print("-" * 60)
+    if success:
+        print("Program executed successfully!")
+    else:
+        print("Program execution failed")
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main() 
