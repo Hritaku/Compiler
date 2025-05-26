@@ -1,5 +1,0 @@
-let x = 4;
-let b = 4;
-let a = 4;
-let y = x + a * b*b;
-print(y);
